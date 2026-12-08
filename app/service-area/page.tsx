@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Service Area',
   description:
     'Filter Tech serves Georgia, Alabama, the Carolinas, and Florida. Free in-home water testing throughout the region.',
+  alternates: { canonical: '/service-area' },
 };
 
 // The four marketing regions. Each region can include one or more state codes

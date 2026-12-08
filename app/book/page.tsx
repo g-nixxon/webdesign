@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Book Your Free Water Test',
   description:
     'Book a free in-home visit and water sample with a water specialist. No charge, no pressure, no obligation.',
+  alternates: { canonical: '/book' },
 };
 
 const trustPoints = [

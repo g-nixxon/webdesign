@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileStickyCTA } from '@/components/layout/MobileStickyCTA';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -58,7 +59,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  alternates: { canonical: site.url },
+  // No canonical here: a root-level canonical is inherited by every page and
+  // tells search engines they're all duplicates of the homepage. Each page
+  // sets its own `alternates.canonical` instead.
 };
 
 export const viewport: Viewport = {
@@ -119,12 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             });
           `}
         </Script>
-        <Script
-          id="localbusiness-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
-        />
+        <JsonLd data={localBusinessJsonLd} />
         <Header />
         <main id="main" className="flex-1">
           {children}

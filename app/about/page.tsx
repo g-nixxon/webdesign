@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'About Jay Hanlon',
   description:
     'Jay Hanlon has been working in plumbing and water filtration for more than 30 years. Filter Tech is his family-owned operation, headquartered in Hogansville, Georgia.',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {

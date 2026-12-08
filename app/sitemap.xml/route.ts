@@ -1,4 +1,4 @@
-import { site, services } from '@/lib/site';
+import { site, listedServiceSlugs } from '@/lib/site';
 import { articles } from '@/lib/articles-data';
 
 export const dynamic = 'force-static';
@@ -23,8 +23,8 @@ function buildSitemap(): string {
     { loc: `${base}/contact`, changefreq: 'yearly', priority: 0.5 },
   ];
 
-  const serviceEntries: Entry[] = services.map((s) => ({
-    loc: `${base}/services/${s.slug}`,
+  const serviceEntries: Entry[] = listedServiceSlugs.map((slug) => ({
+    loc: `${base}/services/${slug}`,
     changefreq: 'monthly',
     priority: 0.7,
   }));

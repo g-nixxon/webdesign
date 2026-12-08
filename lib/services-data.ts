@@ -1,12 +1,17 @@
-export interface ServiceImage {
-  src: string;
-  alt: string;
-  caption?: string;
-}
+import type { ContentImage, Testimonial } from './content-types';
+
+export type ServiceImage = ContentImage;
 
 export interface ServiceContent {
   slug: string;
   title: string;
+  // Shorter label for cards on the services hub, when the page title would
+  // repeat the category name. The page title and URL are unaffected.
+  cardTitle?: string;
+  // Water 101 slugs shown as "Learn how it works" links on the page.
+  relatedArticles?: string[];
+  // Real customer reviews for this system. Hidden when absent or empty.
+  testimonials?: Testimonial[];
   blurb: string;
   problem: string;
   how: string[];
@@ -24,6 +29,12 @@ export const serviceContent: Record<string, ServiceContent> = {
   'whole-house-filtration': {
     slug: 'whole-house-filtration',
     title: 'Whole-House Filtration',
+    cardTitle: 'Whole-House Water Filter',
+    relatedArticles: [
+      'chlorine-and-hardness-most-common-water-problems',
+      'whole-house-vs-point-of-use',
+      'city-water-vs-well-water',
+    ],
     blurb:
       'Cleaner, conditioned water at every faucet, shower, and appliance, at the point water enters your home.',
     problemHeading: 'What our whole-house system solves',
@@ -79,6 +90,10 @@ export const serviceContent: Record<string, ServiceContent> = {
   'reverse-osmosis': {
     slug: 'reverse-osmosis',
     title: 'Reverse Osmosis Drinking Water',
+    relatedArticles: [
+      'how-reverse-osmosis-actually-works',
+      'whole-house-vs-point-of-use',
+    ],
     blurb:
       'One of our most popular drinking water systems. The same filtration hospitals, labs, and bottling plants rely on, right at your kitchen sink.',
     problemHeading: 'What this system solves',
@@ -133,6 +148,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   'hydrogen-systems': {
     slug: 'hydrogen-systems',
     title: 'Alkaline-Hydrogen Drinking Water',
+    relatedArticles: ['whole-house-vs-point-of-use'],
     blurb:
       'The Delphi H2 by AlkaViva, an under-sink ionizer that filters your water, raises the pH naturally with calcium and magnesium, and infuses every glass with dissolved molecular hydrogen for the antioxidant benefits backed by a growing body of peer-reviewed research.',
     problemHeading: 'What this system solves',
@@ -177,6 +193,216 @@ export const serviceContent: Record<string, ServiceContent> = {
       src: '/images/delphi-h2.jpg',
       alt: 'The Delphi H2 by AlkaViva, an under-sink alkaline-hydrogen water ionizer, installed in a customer kitchen cabinet',
       caption: 'The Delphi H2 by AlkaViva',
+    },
+  },
+
+  'iron-removal': {
+    slug: 'iron-removal',
+    title: 'Iron Removal (Air-Draw)',
+    blurb:
+      'Stops the orange staining, metallic taste, and rotten-egg smell that come with iron in well water, using air instead of chemicals.',
+    relatedArticles: [
+      'how-an-air-draw-iron-removal-system-works',
+      'when-you-need-more-than-one-water-filtration-system',
+      'city-water-vs-well-water',
+    ],
+    problemHeading: 'What this system solves',
+    problem:
+      'Iron is one of the most common problems in Georgia well water. It comes out of the tap clear, then turns orange or brown once it meets the air. That’s what stains your sinks, toilets, tubs, and laundry. Iron often travels with manganese, which leaves dark brown or black stains, and with hydrogen sulfide, the gas that makes water smell like rotten eggs. An air-draw system takes all three out at the main line, before they reach a faucet.',
+    how: [
+      'Water from your well enters the top of the tank and passes through a pocket of air the system keeps there.',
+      'Oxygen in that air pocket turns dissolved iron, manganese, and sulfur into solid particles. This is called oxidation. It’s the same thing that happens when iron turns to rust.',
+      'Those particles get trapped in a bed of filter media inside the tank, and clean water moves on to the rest of your house.',
+      'On a set schedule, usually overnight, the system backwashes. It flushes the trapped iron down the drain and draws in a fresh pocket of air for the next cycle.',
+    ],
+    includes: [
+      'Free in-home consultation and water sample collection',
+      'Air-draw iron filter sized to your iron level and flow rate',
+      'Automatic backwash schedule set for your home',
+      'No chemicals to buy or refill',
+      'Professional installation by a Certified Installer',
+    ],
+    fitsHomeHeading: 'Who this is for',
+    fitsHome:
+      'Homes on well water with orange or brown staining, a metallic taste, or a rotten-egg smell. If your test shows iron along with hardness or low pH, the iron filter is usually one part of a larger setup.',
+    faqs: [
+      {
+        q: 'Does it use chemicals?',
+        a: 'No. Air does the work. There’s no chlorine or potassium permanganate to buy or refill.',
+      },
+      {
+        q: 'Will it fix the rotten-egg smell?',
+        a: 'In most homes, yes. The same air pocket that handles iron also handles hydrogen sulfide, the gas behind the smell. Very high sulfur levels can need extra treatment, and your test will tell us if yours does.',
+      },
+      {
+        q: 'How much iron can it handle?',
+        a: 'It depends on the system and on the rest of your water chemistry, including your pH. We size it from your lab results so it matches what your water is carrying.',
+      },
+      {
+        q: 'Does it need maintenance?',
+        a: 'Very little. It cleans itself on its backwash schedule. We check it at your annual service and replace the filter media when it wears out.',
+      },
+    ],
+    asideImage: {
+      src: '/images/system-whole-house.jpg',
+      alt: 'A whole-house install with an air-draw iron filter tank on the left, next to a water softener, sediment filter, and UV light',
+      caption: 'The green tank on the left is an air-draw iron filter',
+    },
+  },
+
+  'water-softeners': {
+    slug: 'water-softeners',
+    title: 'Water Softeners',
+    blurb:
+      'Takes the hardness out of your water. Fewer spots, less scale, softer skin and hair, and appliances that last longer.',
+    relatedArticles: [
+      'how-a-water-softener-actually-works',
+      'chlorine-and-hardness-most-common-water-problems',
+      'when-you-need-more-than-one-water-filtration-system',
+    ],
+    problemHeading: 'What this system solves',
+    problem:
+      'Hard water carries dissolved calcium and magnesium. You can’t see them in a glass, but you can see what they leave behind: white spots on dishes, crusty buildup on faucets and showerheads, soap that won’t lather, and dry skin and hair. Inside your pipes and water heater, the same scale builds up where you can’t see it, and it shortens the life of every appliance that uses water.',
+    how: [
+      'Hard water flows into a tank filled with small resin beads that carry a sodium charge.',
+      'Calcium and magnesium stick to the beads and trade places with the sodium. This is called ion exchange. The water that leaves the tank is soft.',
+      'When the beads fill up with hardness, the system regenerates. It pulls salty water (brine) from the salt tank and rinses the beads, which sends the hardness down the drain and recharges the beads.',
+      'A metered control valve tracks how much water you use and regenerates only when it needs to, which saves salt and water.',
+    ],
+    includes: [
+      'Free in-home consultation and water sample collection',
+      'Water softener sized to your hardness level and household',
+      'Salt tank (brine tank)',
+      'Metered, on-demand regeneration',
+      'Professional installation by a Certified Installer',
+    ],
+    fitsHomeHeading: 'Who this is for',
+    fitsHome:
+      'Homes with hard water, on a well or on city water. If you’re fighting spots, scale, or soap scum, or you want your water heater and dishwasher to last longer, a softener is likely part of the answer.',
+    faqs: [
+      {
+        q: 'How often do I add salt?',
+        a: 'It depends on how hard your water is and how much water your family uses. We’ll set the system for your home and show you how to check the salt level.',
+      },
+      {
+        q: 'Will soft water feel slippery?',
+        a: 'A little, at first. That smooth feeling is your skin without the soap residue hard water leaves behind. Most people get used to it within a few days.',
+      },
+      {
+        q: 'Does a softener add salt to my drinking water?',
+        a: 'It adds a small amount of sodium, more when your water is very hard. If that’s a concern, a reverse osmosis system at the kitchen sink removes it from your drinking water, or the softener can run on potassium chloride instead of salt.',
+      },
+      {
+        q: 'Is there a salt-free option?',
+        a: 'Yes. We also install salt-free conditioners that use Template Assisted Crystallization (TAC). They don’t remove the hardness. They change it so it’s much less likely to stick as scale. No salt, no wastewater, and low maintenance.',
+      },
+    ],
+    asideImage: {
+      src: '/images/system-whole-house.jpg',
+      alt: 'A whole-house install with a water softener tank and its salt tank, alongside an iron filter, sediment filter, and UV light',
+      caption: 'The black tank in the middle is the softener. Its salt tank sits on the right',
+    },
+  },
+
+  'acid-neutralizers': {
+    slug: 'acid-neutralizers',
+    title: 'Acid Neutralizers',
+    blurb:
+      'Raises low pH, so your water stops eating away at copper pipes and leaving blue-green stains.',
+    relatedArticles: [
+      'how-to-fix-low-ph-water',
+      'when-you-need-more-than-one-water-filtration-system',
+    ],
+    problemHeading: 'What this system solves',
+    problem:
+      'A lot of well water in the Southeast is slightly acidic, with a pH below 7. Acidic water slowly dissolves the metal it touches. In homes with copper plumbing, that shows up as blue or green stains in sinks, tubs, and around drains. It can also cause pitting on plumbing fixtures, a metallic taste, and over time, pinhole leaks in your pipes. An acid neutralizer raises the pH so your water stops wearing down your plumbing.',
+    how: [
+      'Water flows into a tank filled with calcite, which is crushed calcium carbonate, the same mineral as limestone.',
+      'As acidic water passes through, it dissolves a little of the calcite. That raises the pH toward neutral.',
+      'For very acidic water, we blend in a second mineral, magnesium oxide, which raises the pH faster.',
+      'The system backwashes on a schedule to keep the mineral bed loose and working. The mineral gets used up as it works, so we check the level and add more at your annual service.',
+    ],
+    includes: [
+      'Free in-home consultation and water sample collection',
+      'Acid neutralizer sized to your pH and flow rate',
+      'Mineral blend matched to how acidic your water is',
+      'Automatic backwash schedule set for your home',
+      'Professional installation by a Certified Installer',
+    ],
+    fitsHomeHeading: 'Who this is for',
+    fitsHome:
+      'Homes on well water with a pH below 7, blue or green stains, or pitting on fixtures. Calcite adds a little hardness back into the water, so a neutralizer is often paired with a softener after it.',
+    faqs: [
+      {
+        q: 'What causes blue-green stains?',
+        a: 'Copper. Acidic water dissolves a small amount of copper from your pipes, and it leaves blue-green stains where water sits or drips. The stains are a sign your pipes are slowly wearing down.',
+      },
+      {
+        q: 'Is low pH water safe to drink?',
+        a: 'Low pH on its own isn’t usually the main worry. The concern is what acidic water picks up on its way to your glass, like copper and, in older homes, lead. That’s why we test for metals along with pH.',
+      },
+      {
+        q: 'Will it make my water hard?',
+        a: 'It adds some hardness, since calcite is calcium. In many homes that’s fine. If your water is already hard, we pair the neutralizer with a softener.',
+      },
+      {
+        q: 'How do I know if my pH is low?',
+        a: 'Blue-green stains are the most common sign. The only way to know for sure is a test, and your free in-home water test includes pH.',
+      },
+    ],
+  },
+
+  'uv-lights': {
+    slug: 'uv-lights',
+    title: 'UV Lights',
+    blurb:
+      'Kills bacteria like coliform and E. coli in your water with ultraviolet light, without adding chemicals or changing the taste.',
+    relatedArticles: [
+      'why-uv-lights-are-recommended-for-water-treatment',
+      'when-you-need-more-than-one-water-filtration-system',
+      'city-water-vs-well-water',
+    ],
+    problemHeading: 'What this system solves',
+    problem:
+      'Bacteria in well water usually comes from surface water getting into the well, often after heavy rain, flooding, or damage to the well cap. Coliform bacteria is the warning sign labs test for. E. coli is a type of coliform that points to contamination from human or animal waste. Neither one changes how your water looks, smells, or tastes, so a test is the only way to know. A UV light treats your water on its way into the house.',
+    how: [
+      'Water flows through a stainless steel chamber that holds a UV lamp inside a clear quartz sleeve.',
+      'As the water passes the lamp, ultraviolet light damages the DNA of bacteria, viruses, and cysts, so they can’t reproduce or make you sick.',
+      'Nothing is added to the water, and the taste doesn’t change.',
+      'UV only works on water it can shine through clearly. Iron, sediment, and hardness can shield bacteria or coat the sleeve, so we install filters ahead of the light when your water needs them.',
+    ],
+    includes: [
+      'Free in-home consultation and water sample collection',
+      'UV system sized to your home’s flow rate',
+      'Pre-filtration when your water needs it',
+      'Annual lamp replacement reminders',
+      'Professional installation by a Certified Installer',
+    ],
+    fitsHomeHeading: 'Who this is for',
+    fitsHome:
+      'Homes on well water that tested positive for coliform or E. coli, and well owners who want protection after floods or heavy rain. City water is already disinfected at the treatment plant, so UV is mostly a well water system.',
+    faqs: [
+      {
+        q: 'Does UV remove anything from the water?',
+        a: 'No. UV kills bacteria, viruses, and cysts, but it doesn’t remove iron, hardness, chemicals, or dirt. That’s why it’s usually the last step, after your other filters.',
+      },
+      {
+        q: 'How often does the lamp need replacing?',
+        a: 'Once a year. The lamp can keep glowing after it stops putting out enough UV to do its job, so we replace it on schedule instead of waiting for it to burn out.',
+      },
+      {
+        q: 'What happens if the power goes out?',
+        a: 'The lamp turns off, and water passing through isn’t treated until the power comes back. Many systems have an alarm that warns you when the lamp isn’t working.',
+      },
+      {
+        q: 'Should I retest after installing UV?',
+        a: 'Yes. A follow-up test is the best way to confirm your water is clear of bacteria.',
+      },
+    ],
+    asideImage: {
+      src: '/images/system-whole-house.jpg',
+      alt: 'A whole-house install with a stainless steel UV light mounted on the wall above a sediment filter, softener, and iron filter',
+      caption: 'The stainless steel tube at the top right is the UV light',
     },
   },
 

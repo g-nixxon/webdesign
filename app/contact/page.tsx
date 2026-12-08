@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: 'Contact',
   description:
     'Call, email, or send a message. Filter Tech serves GA, NC, SC, AL, and North Florida.',
+  alternates: { canonical: '/contact' },
 };
 
 const details = [

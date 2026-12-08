@@ -2,14 +2,19 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { PageHero } from '@/components/sections/PageHero';
 import { Accordion } from '@/components/ui/Accordion';
+import { Card } from '@/components/ui/Card';
 import { EyebrowLabel } from '@/components/ui/EyebrowLabel';
+import { TestimonialList } from '@/components/ui/TestimonialList';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { Button } from '@/components/ui/Button';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { serviceContent } from '@/lib/services-data';
+import { articles } from '@/lib/articles-data';
+import { site, categoryForService } from '@/lib/site';
 
 export function generateStaticParams() {
   return Object.keys(serviceContent).map((slug) => ({ slug }));
@@ -25,6 +30,7 @@ export async function generateMetadata({
   return {
     title: service.title,
     description: service.blurb,
+    alternates: { canonical: `/services/${service.slug}` },
   };
 }
 
@@ -36,11 +42,54 @@ export default function ServiceDetailPage({
   const service = serviceContent[params.slug];
   if (!service) return notFound();
 
+  const category = categoryForService(service.slug);
+  const relatedArticles = (service.relatedArticles ?? [])
+    .map((slug) => articles.find((a) => a.slug === slug))
+    .filter((a) => a !== undefined);
+  const siblings = (category?.systems ?? []).filter((s) => s !== service.slug);
+  const pageUrl = `${site.url}/services/${service.slug}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.title,
+        description: service.blurb,
+        serviceType: category?.title ?? service.title,
+        url: pageUrl,
+        provider: { '@id': `${site.url}/#business` },
+        areaServed: site.serviceArea.map((name) => ({ '@type': 'State', name })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
-      <PageHero eyebrow="Services" title={service.title} description={service.blurb}>
+      <JsonLd data={jsonLd} />
+      <PageHero
+        eyebrow={category?.title ?? 'Services'}
+        title={service.title}
+        description={service.blurb}
+      >
         <Link
-          href="/services"
+          href={category ? `/services#${category.id}` : '/services'}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal underline decoration-red decoration-2 underline-offset-4 hover:text-red"
         >
           <ArrowLeft size={14} />
@@ -125,6 +174,36 @@ export default function ServiceDetailPage({
                 />
               </div>
             </div>
+
+            {relatedArticles.length > 0 ? (
+              <div className="mt-14">
+                <h2 className="font-serif text-2xl text-red sm:text-3xl">
+                  Learn how it works
+                </h2>
+                <ul className="mt-6 divide-y divide-stone-300 border-y border-stone-300">
+                  {relatedArticles.map((a) => (
+                    <li key={a.slug}>
+                      <Link
+                        href={`/water-101/${a.slug}`}
+                        className="group flex items-center justify-between gap-4 py-4 text-base text-charcoal sm:text-lg"
+                      >
+                        <span className="group-hover:text-red">{a.title}</span>
+                        <ArrowRight
+                          size={16}
+                          className="flex-none transition-transform group-hover:translate-x-1"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {service.testimonials?.length ? (
+              <div className="mt-14">
+                <TestimonialList testimonials={service.testimonials} />
+              </div>
+            ) : null}
           </div>
 
           <aside className="lg:col-span-4">
@@ -176,6 +255,31 @@ export default function ServiceDetailPage({
           </aside>
         </Container>
       </section>
+
+      {category && siblings.length > 0 ? (
+        <section className="border-t border-stone-300 bg-stone-100 py-20 sm:py-24">
+          <Container>
+            <EyebrowLabel>{category.title}</EyebrowLabel>
+            <h2 className="mt-4 font-serif text-3xl leading-tight text-charcoal sm:text-4xl">
+              Other systems in this category
+            </h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {siblings.map((slug) => {
+                const sibling = serviceContent[slug];
+                if (!sibling) return null;
+                return (
+                  <Card
+                    key={slug}
+                    title={sibling.cardTitle ?? sibling.title}
+                    description={sibling.blurb}
+                    href={`/services/${slug}`}
+                  />
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <FinalCTA
         eyebrow="The next step"
