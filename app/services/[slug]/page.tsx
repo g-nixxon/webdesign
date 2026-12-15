@@ -142,7 +142,7 @@ export default function ServiceDetailPage({
                     className="flex gap-4 border-l-[3px] border-stone-300 pl-5"
                   >
                     <span className="font-serif text-xl text-red">
-                      {String(i + 1).padStart(2, '0')}
+                      {i + 1}
                     </span>
                     <p className="text-base leading-relaxed text-charcoal/85 sm:text-lg">
                       {step}

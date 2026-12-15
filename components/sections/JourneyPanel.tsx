@@ -36,7 +36,7 @@ export function JourneyPanel({
                 )}
               >
                 <span className="font-serif text-lg text-red">
-                  {String(i + 1).padStart(2, '0')}
+                  {i + 1}
                 </span>
                 <span className="flex-1 text-base">{stage.title}</span>
                 {showCounts ? (

@@ -3,17 +3,17 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const steps = [
   {
-    n: '01',
+    n: '1',
     title: 'Visit',
     body: 'Filter Tech comes to your home to assess your water and discuss the filtration system that fits your household. Free of charge.',
   },
   {
-    n: '02',
+    n: '2',
     title: 'Test',
     body: 'We collect water samples and send them to the lab. They’re tested for hardness, chlorine, iron, pH, total dissolved solids, and specific contaminants such as arsenic, radon, and pesticides. Full results back within 48 to 72 hours.',
   },
   {
-    n: '03',
+    n: '3',
     title: 'Final Recommendations',
     body: 'To be clear: everyone benefits from a water filtration system. Our job is to provide as much information as possible and steer you in the right direction.',
   },

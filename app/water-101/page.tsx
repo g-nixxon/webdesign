@@ -47,7 +47,7 @@ export default function WaterEducationHub() {
                 <li key={stage.id} id={stage.id} className="scroll-mt-24">
                   <div className="flex items-baseline gap-5 border-b border-stone-300 pb-6">
                     <span className="font-serif text-3xl text-red sm:text-4xl">
-                      {String(i + 1).padStart(2, '0')}
+                      {i + 1}
                     </span>
                     <div>
                       <h2 className="font-serif text-2xl leading-tight text-charcoal sm:text-3xl">
