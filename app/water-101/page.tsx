@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { PageHero } from '@/components/sections/PageHero';
+import { JourneyPanel } from '@/components/sections/JourneyPanel';
 import { EyebrowLabel } from '@/components/ui/EyebrowLabel';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { articles, articleStages } from '@/lib/articles-data';
@@ -17,11 +17,25 @@ export const metadata: Metadata = {
 export default function WaterEducationHub() {
   return (
     <>
-      <PageHero
-        eyebrow="Water 101"
-        title="Plain-language guides to your water."
-        description="Short, useful reads that help you understand what’s in your water, what filters actually do, and when to call a professional. Written by people who do this for a living."
-      />
+      <section className="bg-charcoal text-cream">
+        <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="lg:col-span-7">
+            <EyebrowLabel as="p">Water 101</EyebrowLabel>
+            <h1 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-cream sm:text-5xl md:text-6xl">
+              Plain-language guides to your water.
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/85 sm:text-lg">
+              Short, useful reads that help you understand what’s in your
+              water, what filters actually do, and when to call a professional.
+              Written by people who do this for a living.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <JourneyPanel showCounts />
+          </div>
+        </Container>
+        <div aria-hidden className="red-rule-thick" />
+      </section>
 
       <section className="bg-cream py-20 sm:py-28">
         <Container>
@@ -50,7 +64,7 @@ export default function WaterEducationHub() {
                       <li key={a.slug}>
                         <Link
                           href={`/water-101/${a.slug}`}
-                          className="group flex h-full flex-col rounded-sm border border-stone-300 bg-stone-100 p-7 transition-colors hover:border-charcoal sm:p-8"
+                          className="group flex h-full flex-col rounded-sm border border-stone-300 border-t-[3px] border-t-red bg-stone-100 p-7 transition-colors hover:border-charcoal hover:border-t-red sm:p-8"
                         >
                           <EyebrowLabel>{a.category}</EyebrowLabel>
                           <h3 className="mt-4 font-serif text-xl leading-tight text-charcoal sm:text-2xl">

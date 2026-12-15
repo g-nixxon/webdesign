@@ -30,6 +30,9 @@ export const articleStages = [
 export type ArticleStage = (typeof articleStages)[number]['id'];
 
 export interface ArticleBlock {
+  // The direct answer to the article's question, shown as a highlighted
+  // callout labeled "The short answer". Keep it first in the body.
+  answer?: string;
   heading?: string;
   paragraph?: string;
   list?: string[];
@@ -309,8 +312,8 @@ export const articles: Article[] = [
     relatedServices: ['whole-house-filtration', 'water-softeners'],
     body: [
       {
-        paragraph:
-          'The short answer: chlorine and hardness are the two problems we find most often, and they need two different fixes. Chlorine comes from city water treatment. Hardness comes from minerals in the ground. A carbon filter handles chlorine. A water softener handles hardness. Plenty of homes have both.',
+        answer:
+          'Chlorine and hardness are the two problems we find most often, and they need two different fixes. Chlorine comes from city water treatment. Hardness comes from minerals in the ground. A carbon filter handles chlorine. A water softener handles hardness. Plenty of homes have both.',
       },
       { heading: 'Why is there chlorine in my water?' },
       {
@@ -363,8 +366,8 @@ export const articles: Article[] = [
     relatedServices: ['iron-removal'],
     body: [
       {
-        paragraph:
-          'The short answer: an air-draw system keeps a pocket of air at the top of a tank. As well water passes through that air, the iron in it turns solid, gets trapped in a filter bed, and is flushed down the drain on a schedule. No chemicals are involved.',
+        answer:
+          'An air-draw system keeps a pocket of air at the top of a tank. As well water passes through that air, the iron in it turns solid, gets trapped in a filter bed, and is flushed down the drain on a schedule. No chemicals are involved.',
       },
       { heading: 'Why iron is hard to catch' },
       {
@@ -419,8 +422,8 @@ export const articles: Article[] = [
     relatedServices: ['water-softeners'],
     body: [
       {
-        paragraph:
-          'The short answer: a water softener pulls calcium and magnesium out of your water and trades them for a small amount of sodium. The trade happens on thousands of tiny resin beads inside the tank. A salt tank next to it recharges those beads so they can keep working.',
+        answer:
+          'A water softener pulls calcium and magnesium out of your water and trades them for a small amount of sodium. The trade happens on thousands of tiny resin beads inside the tank. A salt tank next to it recharges those beads so they can keep working.',
       },
       {
         image: installPhoto(
@@ -475,8 +478,8 @@ export const articles: Article[] = [
     relatedServices: ['acid-neutralizers'],
     body: [
       {
-        paragraph:
-          'The short answer: low pH water is fixed with an acid neutralizer. It’s a tank filled with a natural mineral called calcite. As your water passes through, it dissolves a little of the mineral, which raises the pH back toward neutral and stops the water from eating away at your pipes.',
+        answer:
+          'Low pH water is fixed with an acid neutralizer. It’s a tank filled with a natural mineral called calcite. As your water passes through, it dissolves a little of the mineral, which raises the pH back toward neutral and stops the water from eating away at your pipes.',
       },
       { heading: 'What is pH?' },
       {
@@ -527,8 +530,8 @@ export const articles: Article[] = [
     relatedServices: ['uv-lights'],
     body: [
       {
-        paragraph:
-          'The short answer: UV lights are recommended because they kill bacteria like coliform and E. coli without adding chemicals or changing how your water tastes. Water flows past an ultraviolet lamp, the light scrambles the bacteria’s DNA, and they can no longer reproduce or make you sick.',
+        answer:
+          'UV lights are recommended because they kill bacteria like coliform and E. coli without adding chemicals or changing how your water tastes. Water flows past an ultraviolet lamp, the light scrambles the bacteria’s DNA, and they can no longer reproduce or make you sick.',
       },
       { heading: 'What are coliform and E. coli?' },
       {
@@ -595,8 +598,8 @@ export const articles: Article[] = [
     ],
     body: [
       {
-        paragraph:
-          'The short answer: you need more than one water filtration system when your water has more than one problem. Each system is built for a specific job. A softener handles hardness, an iron filter handles iron and odor, a neutralizer handles low pH, and a UV light handles bacteria. If your test shows several of those, one system can’t cover them all.',
+        answer:
+          'You need more than one water filtration system when your water has more than one problem. Each system is built for a specific job. A softener handles hardness, an iron filter handles iron and odor, a neutralizer handles low pH, and a UV light handles bacteria. If your test shows several of those, one system can’t cover them all.',
       },
       {
         image: installPhoto(
