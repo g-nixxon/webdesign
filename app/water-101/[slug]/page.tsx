@@ -17,6 +17,7 @@ import {
 } from '@/lib/articles-data';
 import { serviceContent, type ServiceContent } from '@/lib/services-data';
 import { site } from '@/lib/site';
+import { cn } from '@/lib/cn';
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -39,6 +40,12 @@ export async function generateMetadata({
       type: 'article',
     },
   };
+}
+
+// Product shots (public/images/product-*) sit on white and are shown whole;
+// install photos fill their frame.
+function isProductShot(src: string): boolean {
+  return src.startsWith('/images/product-');
 }
 
 // Anchor id for an in-article heading, e.g. "What is pH?" -> "what-is-ph".
@@ -145,13 +152,20 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <div className="lg:col-span-5">
             {heroImage ? (
               <figure className="mx-auto max-w-sm lg:ml-auto lg:mr-0">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-cream/15">
+                <div
+                  className={cn(
+                    'relative aspect-[4/5] overflow-hidden rounded-sm border border-cream/15',
+                    isProductShot(heroImage.src) && 'bg-white',
+                  )}
+                >
                   <Image
                     src={heroImage.src}
                     alt={heroImage.alt}
                     fill
                     priority
                     sizes="(max-width: 1024px) 384px, 30vw"
+                    // Product shots are square with white margins, so filling
+                    // this taller frame only trims white from the sides.
                     className="object-cover object-center"
                   />
                 </div>
@@ -361,7 +375,8 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 }
 
 // Feature card for the system an article explains, set partway through the
-// text. Skips its photo when the same photo is already the article's hero.
+// text. Prefers the product shot, falls back to the install photo, and skips
+// whichever one is already the article's hero.
 function SystemFeature({
   service,
   hideImageSrc,
@@ -369,20 +384,25 @@ function SystemFeature({
   service: ServiceContent;
   hideImageSrc?: string;
 }) {
-  const image =
-    service.asideImage && service.asideImage.src !== hideImageSrc
-      ? service.asideImage
-      : undefined;
+  const image = [service.products?.[0]?.image, service.asideImage].find(
+    (img) => img && img.src !== hideImageSrc,
+  );
+  const product = image ? isProductShot(image.src) : false;
   return (
     <aside className="my-12 overflow-hidden rounded-sm border border-stone-300 bg-stone-100 sm:flex">
       {image ? (
-        <div className="relative aspect-[4/3] flex-none sm:aspect-auto sm:w-44">
+        <div
+          className={cn(
+            'relative aspect-[4/3] flex-none sm:aspect-auto sm:w-44',
+            product && 'bg-white',
+          )}
+        >
           <Image
             src={image.src}
             alt={image.alt}
             fill
             sizes="(max-width: 640px) 100vw, 176px"
-            className="object-cover object-center"
+            className={product ? 'object-contain p-3' : 'object-cover object-center'}
           />
         </div>
       ) : null}

@@ -12,6 +12,8 @@ export interface ServiceContent {
   relatedArticles?: string[];
   // Real customer reviews for this system. Hidden when absent or empty.
   testimonials?: Testimonial[];
+  // The specific equipment we install, shown as "What we install".
+  products?: { name: string; image: ContentImage }[];
   blurb: string;
   problem: string;
   how: string[];
@@ -30,6 +32,15 @@ export const serviceContent: Record<string, ServiceContent> = {
     slug: 'whole-house-filtration',
     title: 'Whole-House Filtration',
     cardTitle: 'Whole-House Water Filter',
+    products: [
+      {
+        name: 'IO Carbon System',
+        image: {
+          src: '/images/product-io-carbon.jpg',
+          alt: 'The IO Carbon System, a black whole-house carbon filter tank with a bypass valve',
+        },
+      },
+    ],
     relatedArticles: [
       'chlorine-and-hardness-most-common-water-problems',
       'whole-house-vs-point-of-use',
@@ -199,6 +210,22 @@ export const serviceContent: Record<string, ServiceContent> = {
   'iron-removal': {
     slug: 'iron-removal',
     title: 'Iron Removal (Air-Draw)',
+    products: [
+      {
+        name: 'AIO Airdraw System',
+        image: {
+          src: '/images/product-aio-airdraw.jpg',
+          alt: 'The AIO Airdraw System, a black filter tank with a Nelsen digital control valve',
+        },
+      },
+      {
+        name: 'AIO Ozone System',
+        image: {
+          src: '/images/product-aio-ozone.jpg',
+          alt: 'The AIO Ozone System, a black filter tank with a Nelsen digital control valve and an attached ozone unit',
+        },
+      },
+    ],
     blurb:
       'Stops the orange staining, metallic taste, and rotten-egg smell that come with iron in well water, using air instead of chemicals.',
     relatedArticles: [
@@ -253,6 +280,29 @@ export const serviceContent: Record<string, ServiceContent> = {
   'water-softeners': {
     slug: 'water-softeners',
     title: 'Water Softeners',
+    products: [
+      {
+        name: 'Traditional Softener System',
+        image: {
+          src: '/images/product-traditional-softener.jpg',
+          alt: 'The Traditional Softener System: a black resin tank with a Nelsen digital control valve beside its salt tank',
+        },
+      },
+      {
+        name: 'IO Filterzorb Conditioner System',
+        image: {
+          src: '/images/product-io-filterzorb.jpg',
+          alt: 'The IO Filterzorb Conditioner System, a tan salt-free conditioner tank with a bypass valve',
+        },
+      },
+      {
+        name: 'IO Filterzorb Conditioner System 2.0',
+        image: {
+          src: '/images/product-io-filterzorb-2.jpg',
+          alt: 'The IO Filterzorb Conditioner System 2.0 kit: a filter cartridge and housing, mounting bracket, bypass valves, and housing wrenches',
+        },
+      },
+    ],
     blurb:
       'Takes the hardness out of your water. Fewer spots, less scale, softer skin and hair, and appliances that last longer.',
     relatedArticles: [

@@ -15,6 +15,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { serviceContent } from '@/lib/services-data';
 import { articles } from '@/lib/articles-data';
 import { site, categoryForService } from '@/lib/site';
+import { cn } from '@/lib/cn';
 
 export function generateStaticParams() {
   return Object.keys(serviceContent).map((slug) => ({ slug }));
@@ -151,6 +152,45 @@ export default function ServiceDetailPage({
                 ))}
               </ol>
             </div>
+
+            {service.products?.length ? (
+              <div className="mt-14">
+                <h2 className="font-serif text-2xl text-red sm:text-3xl">
+                  What we install
+                </h2>
+                <ul
+                  className={cn(
+                    'mt-6 grid gap-5',
+                    service.products.length > 1 && 'sm:grid-cols-2',
+                    service.products.length > 2 && 'xl:grid-cols-3',
+                  )}
+                >
+                  {service.products.map((p) => (
+                    <li key={p.name}>
+                      <figure className="overflow-hidden rounded-sm border border-stone-300 bg-white">
+                        <div
+                          className={cn(
+                            'relative aspect-square',
+                            service.products!.length === 1 && 'mx-auto max-w-sm',
+                          )}
+                        >
+                          <Image
+                            src={p.image.src}
+                            alt={p.image.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 320px"
+                            className="object-contain p-4"
+                          />
+                        </div>
+                        <figcaption className="border-t-[3px] border-red bg-cream px-5 py-4 font-serif text-lg leading-tight text-charcoal">
+                          {p.name}
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
             <div className="mt-14">
               <h2 className="font-serif text-2xl text-red sm:text-3xl">

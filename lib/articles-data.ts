@@ -375,10 +375,11 @@ export const articles: Article[] = [
           'Iron in well water is usually dissolved. It comes out of the tap clear, so an ordinary filter can’t catch it. Then it meets the air in your sink or toilet, turns into rust, and leaves orange and brown stains. To filter iron out, you first have to turn it solid. That’s the whole idea behind an air-draw system.',
       },
       {
-        image: installPhoto(
-          'The green tank on the left is an air-draw iron filter, part of a larger whole-house setup',
-          'An air-draw iron filter tank installed in a garage next to a water softener, sediment filter, and UV light',
-        ),
+        image: {
+          src: '/images/product-aio-airdraw.jpg',
+          alt: 'The AIO Airdraw System, a black filter tank with a Nelsen digital control valve',
+          caption: 'The AIO Airdraw System, the air-draw iron filter we install',
+        },
       },
       { heading: 'Step 1: Air turns the iron solid' },
       {
@@ -426,10 +427,11 @@ export const articles: Article[] = [
           'A water softener pulls calcium and magnesium out of your water and trades them for a small amount of sodium. The trade happens on thousands of tiny resin beads inside the tank. A salt tank next to it recharges those beads so they can keep working.',
       },
       {
-        image: installPhoto(
-          'A softener (the black tank in the middle) and its salt tank (far right), installed alongside other whole-house systems',
-          'A water softener tank and its salt tank installed in a garage alongside an iron filter, sediment filter, and UV light',
-        ),
+        image: {
+          src: '/images/product-traditional-softener.jpg',
+          alt: 'The Traditional Softener System: a black resin tank with a Nelsen digital control valve beside its salt tank',
+          caption: 'The Traditional Softener System: the resin tank, with its salt tank beside it',
+        },
       },
       { heading: 'What’s inside a softener' },
       {
