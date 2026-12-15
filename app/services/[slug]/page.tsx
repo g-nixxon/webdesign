@@ -16,6 +16,8 @@ import { serviceContent } from '@/lib/services-data';
 import { articles } from '@/lib/articles-data';
 import { site, categoryForService } from '@/lib/site';
 import { cn } from '@/lib/cn';
+import { guidesForService } from '@/lib/guides-data';
+import { GuideCard } from '@/components/ui/GuideCard';
 
 export function generateStaticParams() {
   return Object.keys(serviceContent).map((slug) => ({ slug }));
@@ -48,6 +50,7 @@ export default function ServiceDetailPage({
     .map((slug) => articles.find((a) => a.slug === slug))
     .filter((a) => a !== undefined);
   const siblings = (category?.systems ?? []).filter((s) => s !== service.slug);
+  const serviceGuides = guidesForService(service.slug);
   const pageUrl = `${site.url}/services/${service.slug}`;
 
   const jsonLd = {
@@ -182,13 +185,33 @@ export default function ServiceDetailPage({
                             className="object-contain p-4"
                           />
                         </div>
-                        <figcaption className="border-t-[3px] border-red bg-cream px-5 py-4 font-serif text-lg leading-tight text-charcoal">
-                          {p.name}
+                        <figcaption className="border-t-[3px] border-red bg-cream px-5 py-4">
+                          <span className="block font-serif text-lg leading-tight text-charcoal">
+                            {p.name}
+                          </span>
+                          {p.description ? (
+                            <span className="mt-2 block text-sm leading-relaxed text-charcoal/80">
+                              {p.description}
+                            </span>
+                          ) : null}
                         </figcaption>
                       </figure>
                     </li>
                   ))}
                 </ul>
+              </div>
+            ) : null}
+
+            {serviceGuides.length > 0 ? (
+              <div className="mt-14">
+                <h2 className="font-serif text-2xl text-red sm:text-3xl">
+                  {serviceGuides.length === 1 ? 'Take-home guide' : 'Take-home guides'}
+                </h2>
+                <div className="mt-6 grid gap-5">
+                  {serviceGuides.map((g) => (
+                    <GuideCard key={g.slug} guide={g} eyebrow="Download and read at home" />
+                  ))}
+                </div>
               </div>
             ) : null}
 

@@ -12,8 +12,9 @@ export interface ServiceContent {
   relatedArticles?: string[];
   // Real customer reviews for this system. Hidden when absent or empty.
   testimonials?: Testimonial[];
-  // The specific equipment we install, shown as "What we install".
-  products?: { name: string; image: ContentImage }[];
+  // The specific equipment we install, shown as "What we install". An
+  // optional one-line description sits under the name.
+  products?: { name: string; image: ContentImage; description?: string }[];
   blurb: string;
   problem: string;
   how: string[];
@@ -213,6 +214,8 @@ export const serviceContent: Record<string, ServiceContent> = {
     products: [
       {
         name: 'AIO Airdraw System',
+        description:
+          'Uses the oxygen in a pocket of air to oxidize iron, manganese, and sulfur. Removes up to 4 ppm iron and up to 4 ppm sulfur.',
         image: {
           src: '/images/product-aio-airdraw.jpg',
           alt: 'The AIO Airdraw System, a black filter tank with a Nelsen digital control valve',
@@ -220,6 +223,8 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         name: 'AIO Ozone System',
+        description:
+          'Adds an ozone generator, a much stronger oxidizer than air, for higher iron, manganese, or sulfur levels, or iron and sulfur bacteria.',
         image: {
           src: '/images/product-aio-ozone.jpg',
           alt: 'The AIO Ozone System, a black filter tank with a Nelsen digital control valve and an attached ozone unit',

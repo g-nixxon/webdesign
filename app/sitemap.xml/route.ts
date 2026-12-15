@@ -1,5 +1,6 @@
 import { site, listedServiceSlugs } from '@/lib/site';
 import { articles } from '@/lib/articles-data';
+import { guides } from '@/lib/guides-data';
 
 export const dynamic = 'force-static';
 
@@ -35,7 +36,13 @@ function buildSitemap(): string {
     priority: 0.6,
   }));
 
-  const all = [...staticEntries, ...serviceEntries, ...articleEntries];
+  const guideEntries: Entry[] = guides.map((g) => ({
+    loc: `${base}${g.file}`,
+    changefreq: 'yearly',
+    priority: 0.5,
+  }));
+
+  const all = [...staticEntries, ...serviceEntries, ...articleEntries, ...guideEntries];
 
   const urls = all
     .map(

@@ -6,6 +6,8 @@ import { JourneyPanel } from '@/components/sections/JourneyPanel';
 import { EyebrowLabel } from '@/components/ui/EyebrowLabel';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { articles, articleStages } from '@/lib/articles-data';
+import { guides } from '@/lib/guides-data';
+import { GuideCard } from '@/components/ui/GuideCard';
 
 export const metadata: Metadata = {
   title: 'Water 101: A Plain-Language Guide',
@@ -94,6 +96,30 @@ export default function WaterEducationHub() {
           </ol>
         </Container>
       </section>
+
+      {guides.length > 0 ? (
+        <section id="guides" className="scroll-mt-24 border-t border-stone-300 bg-stone-100 py-20 sm:py-24">
+          <Container>
+            <div className="max-w-2xl">
+              <EyebrowLabel>Take-home guides</EyebrowLabel>
+              <h2 className="mt-4 font-serif text-3xl leading-tight text-charcoal sm:text-4xl">
+                Download a guide and read it at home.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-charcoal/80 sm:text-lg">
+                Each guide covers one system we install: the problem it solves,
+                how it works, and its specifications.
+              </p>
+            </div>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <GuideCard guide={g} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
 
       <FinalCTA
         eyebrow="Skip the reading"

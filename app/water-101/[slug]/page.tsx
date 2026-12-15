@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { EyebrowLabel } from '@/components/ui/EyebrowLabel';
 import { Button } from '@/components/ui/Button';
@@ -18,6 +18,7 @@ import {
 import { serviceContent, type ServiceContent } from '@/lib/services-data';
 import { site } from '@/lib/site';
 import { cn } from '@/lib/cn';
+import { guidesForService, downloadName } from '@/lib/guides-data';
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -388,6 +389,7 @@ function SystemFeature({
     (img) => img && img.src !== hideImageSrc,
   );
   const product = image ? isProductShot(image.src) : false;
+  const guide = guidesForService(service.slug)[0];
   return (
     <aside className="my-12 overflow-hidden rounded-sm border border-stone-300 bg-stone-100 sm:flex">
       {image ? (
@@ -412,9 +414,21 @@ function SystemFeature({
           {service.title}
         </p>
         <p className="mt-2 text-base leading-relaxed text-charcoal/80">{service.blurb}</p>
-        <Button href={`/services/${service.slug}`} variant="secondary" className="mt-5">
-          See how we install it
-        </Button>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={`/services/${service.slug}`} variant="secondary">
+            See how we install it
+          </Button>
+          {guide ? (
+            <a
+              href={guide.file}
+              download={downloadName(guide)}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal underline decoration-red decoration-2 underline-offset-4 hover:text-red"
+            >
+              <Download size={15} />
+              Download the guide (PDF)
+            </a>
+          ) : null}
+        </div>
       </div>
     </aside>
   );
